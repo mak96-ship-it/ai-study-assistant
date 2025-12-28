@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student AI Assistant</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f0f0f5; }
+        h1 { color: #333; }
+        label { font-weight: bold; }
+        textarea, select, input { width: 100%; padding: 10px; margin: 5px 0 15px 0; }
+        button { padding: 10px 20px; background: #4CAF50; color: white; border: none; cursor: pointer; }
+        button:hover { background: #45a049; }
+        #response, #mathResult { background: #fff; padding: 15px; border: 1px solid #ccc; margin-top: 15px; white-space: pre-wrap; }
+        .ad-banner { background: #ffe0b2; padding: 10px; text-align: center; margin: 10px 0; border: 1px dashed #ff9800; }
+    </style>
+</head>
+<body>
+    <h1>Student AI Assistant</h1>
+
+    <!-- Top Ad Banner -->
+    <div class="ad-banner">
+        <!-- Replace below with your Google AdSense code -->
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+             crossorigin="anonymous"></script>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="YYYYYYYYYY"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
+
+    <!-- User email input -->
+    <label for="userEmail">Your Email (optional, for Free/Pro tracking):</label>
+    <input type="email" id="userEmail" placeholder="you@example.com">
+
+    <!-- Plan selector -->
+    <label for="plan">Plan:</label>
+    <select id="plan">
+        <option value="free">Free (5 requests/day)</option>
+        <option value="pro">Pro (50 requests/day)</option>
+    </select>
+
+    <!-- Subject selector -->
+    <label for="subject">Subject:</label>
+    <select id="subject">
+        <option value="Math">Math</option>
+        <option value="Physics">Physics</option>
+        <option value="Chemistry">Chemistry</option>
+        <option value="Biology">Biology</option>
+        <option value="English">English</option>
+        <option value="History">History</option>
+        <option value="Geography">Geography</option>
+        <option value="Computer Science">Computer Science</option>
+        <option value="Economics">Economics</option>
+        <option value="Literature">Literature</option>
+        <option value="Art">Art</option>
+        <option value="Music">Music</option>
+        <option value="Political Science">Political Science</option>
+    </select>
+
+    <!-- Task input -->
+    <label for="task">Task / Type of Question:</label>
+    <input type="text" id="task" placeholder="E.g., Explain the topic, Solve the equation">
+
+    <!-- Language selector -->
+    <label for="language">Language:</label>
+    <select id="language">
+        <option value="English">English</option>
+        <option value="Mandarin Chinese">Mandarin Chinese</option>
+        <option value="Spanish">Spanish</option>
+        <option value="Hindi">Hindi</option>
+        <option value="Arabic">Arabic</option>
+        <option value="French">French</option>
+        <option value="Bengali">Bengali</option>
+        <option value="Russian">Russian</option>
+        <option value="Portuguese">Portuguese</option>
+        <option value="Urdu">Urdu</option>
+        <option value="Indonesian">Indonesian</option>
+        <option value="German">German</option>
+        <option value="Japanese">Japanese</option>
+        <option value="Swahili">Swahili</option>
+        <option value="Turkish">Turkish</option>
+        <option value="Vietnamese">Vietnamese</option>
+        <option value="Korean">Korean</option>
+        <option value="Italian">Italian</option>
+        <option value="Thai">Thai</option>
+    </select>
+
+    <!-- Content / Question -->
+    <label for="content">Question / Content:</label>
+    <textarea id="content" rows="5" placeholder="Type your question or topic here..."></textarea>
+
+    <!-- Math input -->
+    <label for="mathInput">Math Tool (type equations here, e.g., 2+2, sqrt(16), sin(pi/2)):</label>
+    <input type="text" id="mathInput" placeholder="Enter math expression">
+    <button onclick="calculateMath()">Calculate Math</button>
+    <div id="mathResult">Math result will appear here...</div>
+
+    <!-- Ask AI button -->
+    <button onclick="askAI()">Ask AI</button>
+
+    <h3>AI Response:</h3>
+    <div id="response">Your answer will appear here...</div>
+
+    <!-- Bottom Ad Banner -->
+    <div class="ad-banner">
+        <!-- Replace below with your Google AdSense code -->
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+             crossorigin="anonymous"></script>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="ZZZZZZZZZZ"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
+
+    <script>
+        // Math calculation
+        function calculateMath() {
+            const input = document.getElementById("mathInput").value;
+            const resultDiv = document.getElementById("mathResult");
+            try {
+                const expression = input
+                    .replace(/pi/g, "Math.PI")
+                    .replace(/e/g, "Math.E")
+                    .replace(/sin/g, "Math.sin")
+                    .replace(/cos/g, "Math.cos")
+                    .replace(/tan/g, "Math.tan")
+                    .replace(/sqrt/g, "Math.sqrt")
+                    .replace(/log/g, "Math.log10")
+                    .replace(/ln/g, "Math.log")
+                    .replace(/\^/g, "**");
+                const result = eval(expression);
+                resultDiv.textContent = `Result: ${result}`;
+            } catch (err) {
+                resultDiv.textContent = "Invalid math expression!";
+            }
+        }
+
+        // AI question
+        async function askAI() {
+            const userEmail = document.getElementById("userEmail").value;
+            const plan = document.getElementById("plan").value;
+            const subject = document.getElementById("subject").value;
+            const task = document.getElementById("task").value;
+            const language = document.getElementById("language").value;
+            const content = document.getElementById("content").value;
+
+            const responseDiv = document.getElementById("response");
+            responseDiv.textContent = "Loading...";
+
+            try {
+                const res = await fetch("http://127.0.0.1:8000/ask", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        task: task,
+                        language: language,
+                        content: `[Subject: ${subject}] ${content}`,
+                        user_email: userEmail,
+                        plan: plan
+                    })
+                });
+
+                const data = await res.json();
+                if (res.ok) {
+                    responseDiv.textContent = data.reply + "\n\nRemaining requests: " + data.remaining_requests + "\nPlan: " + data.plan;
+                } else {
+                    responseDiv.textContent = "Error: " + (data.detail || JSON.stringify(data));
+                }
+            } catch (err) {
+                responseDiv.textContent = "Network error: " + err;
+            }
+        }
+    </script>
+</body>
+</html>
